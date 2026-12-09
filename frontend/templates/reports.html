@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Reports — Smart Energy Monitoring{% endblock %}
+{% block page_title %}Reports{% endblock %}
+{% block page_subtitle %}Generate daily, weekly, monthly, per-machine or abnormal-usage reports from stored records.{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom:16px;">
+  <div class="form-grid">
+    <div class="form-field">
+      <label>Report type</label>
+      <select id="reportType">
+        <option value="daily">Daily</option>
+        <option value="weekly" selected>Weekly</option>
+        <option value="monthly">Monthly</option>
+        <option value="machine">Individual machine</option>
+        <option value="abnormal">Abnormal usage</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label>Machine (optional)</label>
+      <select id="machineSelect"><option value="">All machines</option></select>
+    </div>
+    <div class="form-field">
+      <label>Start date (optional)</label>
+      <input type="date" id="startDate">
+    </div>
+    <div class="form-field">
+      <label>End date (optional)</label>
+      <input type="date" id="endDate">
+    </div>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" id="generateBtn"><i data-lucide="bar-chart-2"></i> Generate Report</button>
+    <button class="btn" id="exportBtn"><i data-lucide="download"></i> Download CSV</button>
+  </div>
+</div>
+
+<div id="reportOutput"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}

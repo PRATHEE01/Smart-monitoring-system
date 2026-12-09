@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}API Docs — Smart Energy Monitoring{% endblock %}
+{% block page_title %}API Documentation{% endblock %}
+{% block page_subtitle %}Every endpoint implemented in this Flask backend. Click a row to expand.{% endblock %}
+
+{% block content %}
+<div id="endpointList"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/api_docs.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Alerts — Smart Energy Monitoring{% endblock %}
+{% block page_title %}Alerts & Notifications{% endblock %}
+{% block page_subtitle %}Every abnormal-usage event detected by the engine, explained and actionable.{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+  <input type="text" id="searchInput" placeholder="Search by machine…">
+  <select id="severityFilter">
+    <option value="">All severities</option>
+    <option value="warning">Warning</option>
+    <option value="critical">Critical</option>
+  </select>
+  <select id="statusFilter">
+    <option value="">All statuses</option>
+    <option value="open">Open</option>
+    <option value="acknowledged">Acknowledged</option>
+    <option value="resolved">Resolved</option>
+  </select>
+  <div class="spacer"></div>
+  <span class="muted small" id="alertCount"></span>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Alert</th><th>Machine</th><th>Actual</th><th>Baseline</th><th>Threshold</th>
+        <th>Deviation</th><th>Severity</th><th>Status</th><th>Detected</th><th></th>
+      </tr>
+    </thead>
+    <tbody id="alertTableBody">
+      <tr><td colspan="10" class="loading-row">Loading alerts…</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="modal-overlay" id="alertDetailModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Alert Explanation</h3>
+      <button class="modal-close" id="closeAlertDetailBtn"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body" id="alertDetailBody"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+{% endblock %}

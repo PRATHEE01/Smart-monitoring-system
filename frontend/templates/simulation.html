@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Simulation — Smart Energy Monitoring{% endblock %}
+{% block page_title %}Simulation Control{% endblock %}
+{% block page_subtitle %}
+  <span class="simulated-label"><i data-lucide="radio"></i> SIMULATED DATA — NO PHYSICAL SENSOR CONNECTION</span>
+{% endblock %}
+
+{% block content %}
+<div class="grid chart-grid-2">
+  <div class="card">
+    <div class="card-title-row"><h3>Simulation Engine</h3><span class="sim-pill" id="simPill2">Checking…</span></div>
+    <p class="muted small">Generates a realistic reading per active machine on every tick (random walk around baseline, with occasional mild and abnormal excursions) and runs each one through the real backend detection engine — the same pipeline manual and demo readings use.</p>
+    <div class="form-field" style="max-width:220px;margin:14px 0;">
+      <label>Tick interval (seconds)</label>
+      <input type="number" id="intervalInput" min="1" value="5">
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-primary" id="startBtn"><i data-lucide="play"></i> Start Simulation</button>
+      <button class="btn" id="pauseBtn"><i data-lucide="pause"></i> Pause Simulation</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title-row"><h3>Manual Reading Entry</h3></div>
+    <p class="muted small">Submit a one-off reading for any machine — it runs through the same detection pipeline.</p>
+    <div class="form-field" style="margin-bottom:10px;">
+      <label>Machine</label>
+      <select id="manualMachine"></select>
+    </div>
+    <div class="form-field" style="margin-bottom:10px;">
+      <label>Consumption (kWh)</label>
+      <input type="number" step="0.01" id="manualReading" placeholder="e.g. 7.5">
+    </div>
+    <button class="btn btn-primary" id="submitManualBtn"><i data-lucide="send"></i> Submit Reading</button>
+    <div id="manualResult" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<div style="height:16px;"></div>
+
+<div class="card">
+  <div class="card-title-row">
+    <h3><i data-lucide="flag" style="width:16px;height:16px;vertical-align:-2px;"></i> Judge Demonstration Mode</h3>
+  </div>
+  <p class="muted small">Forces a controlled abnormal reading on a chosen machine (its consumption is driven to roughly 1.8× baseline — e.g. 5 → 9 kWh/hour) and walks through detection step by step, exactly like the hackathon brief's worked example.</p>
+  <div class="form-field" style="max-width:280px;margin:14px 0;">
+    <label>Demo machine</label>
+    <select id="demoMachine"></select>
+  </div>
+  <div style="display:flex;gap:10px;">
+    <button class="btn btn-primary" id="runDemoBtn"><i data-lucide="zap"></i> Run Live Demo Scenario</button>
+    <button class="btn" id="resetDemoBtn"><i data-lucide="rotate-ccw"></i> Reset Demo Output</button>
+  </div>
+  <div id="demoOutput" style="margin-top:18px;"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/simulation.js') }}"></script>
+{% endblock %}

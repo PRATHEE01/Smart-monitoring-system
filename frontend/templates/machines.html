@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Machines — Smart Energy Monitoring{% endblock %}
+{% block page_title %}Machine Management{% endblock %}
+{% block page_subtitle %}Register, edit and monitor every machine on the floor.{% endblock %}
+{% block page_actions %}
+  <button class="btn btn-primary btn-sm" id="addMachineBtn"><i data-lucide="plus"></i> Add Machine</button>
+{% endblock %}
+
+{% block content %}
+<div class="toolbar">
+  <input type="text" id="searchInput" placeholder="Search by name or category…">
+  <select id="statusFilter">
+    <option value="">All statuses</option>
+    <option value="active">Active</option>
+    <option value="idle">Idle</option>
+    <option value="maintenance">Maintenance</option>
+    <option value="offline">Offline</option>
+  </select>
+  <div class="spacer"></div>
+  <span class="muted small" id="machineCount"></span>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Machine</th><th>Category</th><th>Baseline (kWh)</th><th>Current (kWh)</th>
+        <th>Threshold</th><th>Status</th><th>Last Reading</th><th></th>
+      </tr>
+    </thead>
+    <tbody id="machineTableBody">
+      <tr><td colspan="8" class="loading-row">Loading machines…</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Add / Edit Modal -->
+<div class="modal-overlay" id="machineModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Add Machine</h3>
+      <button class="modal-close" id="closeModalBtn"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="machineForm">
+        <input type="hidden" id="machineId">
+        <div class="form-grid">
+          <div class="form-field" style="grid-column: span 2;">
+            <label>Machine name</label>
+            <input type="text" id="fName" required placeholder="e.g. CNC Machine #2">
+          </div>
+          <div class="form-field">
+            <label>Category</label>
+            <input type="text" id="fCategory" required placeholder="e.g. Machining">
+          </div>
+          <div class="form-field">
+            <label>Status</label>
+            <select id="fStatus">
+              <option value="active">Active</option>
+              <option value="idle">Idle</option>
+              <option value="maintenance">Maintenance</option>
+              <option value="offline">Offline</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Baseline consumption (kWh/hour)</label>
+            <input type="number" step="0.01" id="fBaseline" required placeholder="5.0">
+          </div>
+          <div class="form-field">
+            <label>Abnormal threshold (%)</label>
+            <input type="number" step="1" id="fThreshold" required value="30">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn" id="cancelFormBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Machine</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Details Modal -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal" style="width:640px;">
+    <div class="modal-head">
+      <h3 id="detailTitle">Machine Details</h3>
+      <button class="modal-close" id="closeDetailBtn"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body" id="detailBody">Loading…</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/machines.js') }}"></script>
+{% endblock %}

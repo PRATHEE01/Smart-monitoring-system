@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Source Code — Smart Energy Monitoring{% endblock %}
+{% block page_title %}Source Code Explorer{% endblock %}
+{% block page_subtitle %}The real, running project directory — nothing here is a mock-up.{% endblock %}
+{% block page_actions %}
+  <button class="btn btn-primary btn-sm" id="downloadZipBtn"><i data-lucide="download"></i> Download Complete Project (.zip)</button>
+{% endblock %}
+
+{% block content %}
+<div class="code-layout">
+  <div class="card file-tree" id="fileTree">
+    <div class="loading-row">Loading project tree…</div>
+  </div>
+  <div class="card code-pane">
+    <div class="code-pane-head">
+      <code id="currentFilePath">Select a file…</code>
+      <span class="muted small" id="currentFileSize"></span>
+    </div>
+    <pre class="code-block" id="codeBlock">// Click a file in the tree to view its real source code.</pre>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/code_explorer.js') }}"></script>
+{% endblock %}
